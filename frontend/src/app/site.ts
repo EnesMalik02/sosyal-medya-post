@@ -6,8 +6,8 @@ export const site: {
   takesOrders: boolean;
   stack: readonly string[];
 } = {
-  name: "",
+  name: "Cıvıl",
   locale: "tr",
   takesOrders: false,
-  stack: ["React + TypeScript", "Node.js + Express"],
+  stack: [],
 };

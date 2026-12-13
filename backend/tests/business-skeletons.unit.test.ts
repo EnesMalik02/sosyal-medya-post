@@ -7,7 +7,8 @@ import { ConflictError, NotFoundError } from "../src/lib/errors.ts";
 import { createLogger } from "../src/lib/logger.ts";
 import { hashPassword, isPasswordHash, verifyPassword } from "../src/lib/secrets.ts";
 import { changeStatus, type StatusStore } from "../src/lib/status.ts";
-import { InMemoryContactRepository } from "./support/in-memory-contact-repository.ts";
+import { InMemoryMembersRepository } from "./support/in-memory-members-repository.ts";
+import { InMemoryPostsRepository } from "./support/in-memory-posts-repository.ts";
 
 const quietLogger = createLogger("error", () => undefined);
 
@@ -117,27 +118,25 @@ test("shows empty business details when the stored row no longer fits the schema
   assert.doesNotMatch(lines.join("\n"), /0532/);
 });
 
-test("seeds neutral sample messages into an empty inbox only once", async () => {
-  const targets = { contact: new InMemoryContactRepository() };
+function emptyTargets() {
+  const members = new InMemoryMembersRepository();
+  return { members, posts: new InMemoryPostsRepository(members) };
+}
+
+test("seeds sample posts into an empty feed only once, from accounts nobody can sign in to", async () => {
+  const targets = emptyTargets();
   assert.equal(await seedSampleData(targets, quietLogger), true);
-  const messages = await targets.contact.list(10);
-  assert.equal(messages.length, 3);
-  assert.deepEqual(
-    messages.map((message) => message.status),
-    ["new", "new", "read"],
-  );
+  const posts = await targets.posts.list(10);
+  assert.equal(posts.length, 6);
+  assert.equal(await verifyPassword("!", targets.members.accounts[0]?.passwordHash ?? ""), false);
   assert.equal(await seedSampleData(targets, quietLogger), false);
-  assert.equal((await targets.contact.list(10)).length, 3);
+  assert.equal((await targets.posts.list(10)).length, 6);
 });
 
-test("leaves an inbox with the owner's own messages alone", async () => {
-  const targets = { contact: new InMemoryContactRepository() };
-  await targets.contact.create({
-    name: "Gerçek Müşteri",
-    email: "musteri@example.com",
-    phone: "",
-    message: "Sipariş hakkında bilgi almak istiyorum.",
-  });
+test("leaves a feed with real posts alone", async () => {
+  const targets = emptyTargets();
+  const member = await targets.members.create("gercek", "hash");
+  await targets.posts.create(member?.id ?? "", "Gerçek bir yazı");
   assert.equal(await seedSampleData(targets, quietLogger), false);
-  assert.equal((await targets.contact.list(10)).length, 1);
+  assert.equal((await targets.posts.list(10)).length, 1);
 });

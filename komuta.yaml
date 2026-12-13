@@ -1,0 +1,41 @@
+version: 1
+name: sosyal-medya-post
+addons:
+  - name: db
+    type: postgres
+    network:
+      access: private-only
+services:
+  - name: web
+    workload: service
+    build:
+      strategy: dockerfile
+      dockerfile: Dockerfile
+    ports:
+      - name: http
+        containerPort: 8000
+        primary: true
+    network:
+      public: true
+    env:
+      - name: NODE_ENV
+        value: production
+      - name: HOST
+        value: "0.0.0.0"
+      - name: PORT
+        value: "8000"
+      - name: DATABASE_URL
+        sensitive: true
+        valueFrom:
+          addon:
+            name: db
+            property: connectionString
+            queryParameters:
+              uselibpqcompat: "true"
+      - name: TRUST_PROXY_HOPS
+        value: "1"
+    health:
+      readiness:
+        type: httpGet
+        path: "/api/health"
+        port: 8000

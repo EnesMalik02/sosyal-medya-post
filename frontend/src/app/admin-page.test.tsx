@@ -18,6 +18,13 @@ const newMessage: ContactMessage = {
   createdAt: "2026-12-02T06:10:00.000Z",
 };
 
+const samplePost = {
+  id: "40000000-0000-4000-8000-000000000001",
+  text: "Günaydın herkese!",
+  createdAt: "2026-12-02T06:10:00.000Z",
+  author: { id: "50000000-0000-4000-8000-000000000001", username: "ayse_k" },
+};
+
 function adminApi() {
   let session = "signed-in";
   mockApi(({ method, path }) => {
@@ -26,6 +33,7 @@ function adminApi() {
       return jsonResponse({ status: session, email: "owner@example.com" });
     }
     if (path === "/api/admin/contact-messages") return jsonResponse([newMessage]);
+    if (path === "/api/admin/posts") return jsonResponse([samplePost]);
     return jsonResponse(bakerySettings);
   });
 }
@@ -37,8 +45,16 @@ describe("AdminPage", () => {
     window.history.replaceState(null, "", "/");
   });
 
-  test("opens on the inbox and counts unread messages", async () => {
+  test("opens on all shared posts", async () => {
     window.history.replaceState(null, "", "/admin");
+    adminApi();
+    renderWithProviders(<AdminPage />);
+    expect(await screen.findByText(samplePost.text)).toBeInTheDocument();
+    expect(screen.getByText("@ayse_k")).toBeInTheDocument();
+  });
+
+  test("shows the inbox and counts unread messages", async () => {
+    window.history.replaceState(null, "", "/admin/inbox");
     adminApi();
     renderWithProviders(<AdminPage />);
     expect(await screen.findByText(newMessage.message)).toBeInTheDocument();

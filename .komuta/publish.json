@@ -1,0 +1,8 @@
+{
+  "files": {
+    ".dockerignore": "35a17c21a110aa6192e31c50292fd94c0480a7666248b07e314cda3113d745d5",
+    "Dockerfile": "6b40563396001fbb587153efdf3b5175c55caba7e58f15beaa52e36d8ad34046",
+    "komuta.yaml": "7d369318b6e97d0059b0e25e28bdefbad7d225cc5111aa50ff7123fd3ccdd728"
+  },
+  "version": 1
+}

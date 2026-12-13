@@ -70,10 +70,7 @@ export function OpeningHours({ settings, className }: DetailsProps) {
           <tbody>
             {settings.openingHours.map((day, index) => (
               <tr key={copy.days[index]} className="border-b border-border/60 last:border-0">
-                <th
-                  scope="row"
-                  className="py-1.5 pr-4 text-left font-normal text-muted-foreground"
-                >
+                <th scope="row" className="py-1.5 pr-4 text-left font-normal text-muted-foreground">
                   {copy.days[index]}
                 </th>
                 <td className="py-1.5 text-right tabular-nums">

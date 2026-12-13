@@ -79,7 +79,10 @@ test("role proficiency uses fixed scales and only the template's stack", () => {
     "$.proficiency.delegates[0] must match",
     "$.metadata.source must be string",
   ])
-    assert.ok(messages.some((m) => m.startsWith(expected)), `${expected}\n${messages.join("\n")}`);
+    assert.ok(
+      messages.some((m) => m.startsWith(expected)),
+      `${expected}\n${messages.join("\n")}`,
+    );
   const { proficiency, ...withoutProfile } = role;
   assert.ok(proficiency);
   assert.ok(

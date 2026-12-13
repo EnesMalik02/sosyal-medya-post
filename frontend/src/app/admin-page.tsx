@@ -1,4 +1,4 @@
-import { Inbox, Store } from "lucide-react";
+import { Inbox, MessageSquareText, Store } from "lucide-react";
 import { site } from "@/app/site";
 import { AdminGate, AdminPanel, type AdminSection } from "@/features/admin";
 import {
@@ -7,11 +7,12 @@ import {
   useBusinessSettings,
 } from "@/features/business-settings";
 import { ContactInbox, useUnreadContactCount } from "@/features/contact";
+import { AdminPosts } from "@/features/posts";
 import type { Localized } from "@/lib/i18n";
 
-const sectionLabels: Localized<{ inbox: string; business: string }> = {
-  tr: { inbox: "Gelen mesajlar", business: "İşletme bilgileri" },
-  en: { inbox: "Messages", business: "Business details" },
+const sectionLabels: Localized<{ posts: string; inbox: string; business: string }> = {
+  tr: { posts: "Paylaşımlar", inbox: "Gelen mesajlar", business: "İşletme bilgileri" },
+  en: { posts: "Posts", inbox: "Messages", business: "Business details" },
 };
 
 function AdminSections() {
@@ -20,6 +21,7 @@ function AdminSections() {
   const unread = useUnreadContactCount();
   const title = settings.data ? businessName(settings.data) : site.name;
   const sections: AdminSection[] = [
+    { id: "posts", label: labels.posts, icon: MessageSquareText, render: () => <AdminPosts /> },
     {
       id: "inbox",
       label: labels.inbox,

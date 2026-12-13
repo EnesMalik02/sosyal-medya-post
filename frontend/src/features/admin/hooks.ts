@@ -47,5 +47,5 @@ export function useSignInAdmin() {
 }
 
 export function useSignOutAdmin() {
-  return useSessionMutation<void>(signOutAdmin);
+  return useSessionMutation(signOutAdmin);
 }

@@ -10,7 +10,7 @@ export function optionalText(max: number, error: string) {
   return z.string({ error }).trim().max(max, { error }).default("");
 }
 
-function optionalFormatted(format: z.ZodType<string>, max: number, error: string) {
+function optionalFormatted(format: z.ZodType<string, string>, max: number, error: string) {
   return z
     .string({ error })
     .trim()
