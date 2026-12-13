@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+report/
+.DS_Store
+.komuta/npm-cache/
+*.tsbuildinfo
+.komuta/preview/
+.komuta/admin-owner.json

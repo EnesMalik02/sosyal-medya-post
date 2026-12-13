@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node .komuta/harness/bin/komuta-agents hook",
+        "failClosed": true,
+        "timeout": 30
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "node .komuta/harness/bin/komuta-agents hook",
+        "failClosed": true,
+        "timeout": 30
+      }
+    ]
+  }
+}

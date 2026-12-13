@@ -1,0 +1,80 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/**/.env)",
+      "Edit(/**/.env)",
+      "Read(/**/.env.*)",
+      "Edit(/**/.env.*)",
+      "Read(/**/*.pem)",
+      "Edit(/**/*.pem)",
+      "Read(/**/*.key)",
+      "Edit(/**/*.key)",
+      "Read(/**/*.p12)",
+      "Edit(/**/*.p12)",
+      "Read(/**/id_rsa*)",
+      "Edit(/**/id_rsa*)",
+      "Read(/**/id_ed25519*)",
+      "Edit(/**/id_ed25519*)",
+      "Read(/**/id_ecdsa*)",
+      "Edit(/**/id_ecdsa*)",
+      "Read(/**/.npmrc)",
+      "Edit(/**/.npmrc)",
+      "Edit(/.komuta/harness/**)",
+      "Edit(/.komuta/sandbox.json)",
+      "Edit(/.agents/**)",
+      "Edit(/.claude/**)",
+      "Edit(/.codex/**)",
+      "Edit(/.cursor/**)",
+      "Edit(/.gemini/**)",
+      "Edit(/.opencode/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/GEMINI.md)",
+      "Edit(/opencode.json)",
+      "Edit(/.komuta/team/generated.json)",
+      "Edit(/.git/**)",
+      "Bash(git push*)",
+      "Bash(git config core.hooksPath*)",
+      "Bash(*--no-verify*)",
+      "Bash(git commit --no-verify*)",
+      "Bash(git merge --no-verify*)",
+      "Bash(git config-env*)",
+      "Bash(xargs git*)",
+      "Bash(git discard*)",
+      "Bash(find -delete*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(rm -r*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -R*)",
+      "Bash(rm --recursive*)",
+      "Bash(git config alias.*)",
+      "Bash(kubectl*)",
+      "Bash(helm*)",
+      "Bash(argocd*)",
+      "Bash(terraform apply*)",
+      "Bash(git config-write*)",
+      "Bash(git destroy-history*)",
+      "Bash(git apply*)",
+      "Bash(wildcard-command*)",
+      "Bash(shell-stdin*)",
+      "Bash(dynamic-script*)",
+      "Bash(env-command*)",
+      "Bash(git exec-command*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.komuta/harness/bin/komuta-agents\" hook",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

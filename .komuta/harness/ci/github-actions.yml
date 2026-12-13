@@ -1,0 +1,49 @@
+name: komuta-agents guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Guard the new commits with the base commit's guard
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          GUARD=.komuta/harness/bin/komuta-agents
+          TRUSTED=${BASE:-$BEFORE}
+          if [ -n "$TRUSTED" ] && git cat-file -e "$TRUSTED:$GUARD" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/komuta-base"
+            git archive "$TRUSTED" .komuta/harness | tar -x -C "$RUNNER_TEMP/komuta-base"
+            GUARD="$RUNNER_TEMP/komuta-base/$GUARD"
+          fi
+          if [ -n "$BASE" ]; then
+            case "$HEAD_REF" in
+              komuta/*) git update-ref refs/heads/main "$HEAD_SHA" ;;
+              *) git update-ref refs/heads/main "$BASE" ;;
+            esac
+            node "$GUARD" guard --range "$BASE..$HEAD_SHA"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git update-ref refs/heads/main HEAD
+            node "$GUARD" guard --range "$BEFORE..HEAD"
+          else
+            git update-ref refs/heads/main HEAD
+            node "$GUARD" guard
+          fi
+      - run: npm ci
+      - run: npm run check

@@ -1,0 +1,46 @@
+{
+  "name": "komuta-node-react-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "check": "npm run agents:deps && npm run typecheck && npm run lint && npm run format:check && npm run duplicates && npm test && npm run agents:validate && npm run agents:check",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "duplicates": "jscpd",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build -w frontend",
+    "migrate": "npm run migrate -w backend",
+    "agents:deps": "node .komuta/harness/bin/komuta-agents deps",
+    "agents:sync": "node .komuta/harness/bin/komuta-agents sync",
+    "agents:validate": "node .komuta/harness/bin/komuta-agents validate",
+    "agents:check": "node .komuta/harness/bin/komuta-agents check",
+    "agents:guard": "node .komuta/harness/bin/komuta-agents guard",
+    "agents:test": "node --test \".komuta/harness/tests/*.test.mjs\"",
+    "team": "node .komuta/harness/bin/komuta-agents team"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.14.0",
+    "jscpd": "5.4.3",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  }
+}

@@ -1,0 +1,134 @@
+version: 1
+secret-files:
+  - "**/.env"
+  - "**/.env.*"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/*.p12"
+  - "**/id_rsa*"
+  - "**/id_ed25519*"
+  - "**/id_ecdsa*"
+  - "**/.npmrc"
+secret-allow:
+  - "**/.env.example"
+protected:
+  - glob: ".komuta/harness/**"
+    because: "Template layer; only komuta-agents upgrade replaces it."
+  - glob: ".komuta/sandbox.json"
+    because: "The workspace runtime reads exactly these keys."
+protected-text:
+  - file: "AGENTS.md"
+    text: ".komuta/CONTEXT.md"
+    because: "The working agreement points every session at the project context."
+  - file: "AGENTS.md"
+    text: "npm run check"
+    because: "The profile's check command is the done gate."
+  - file: "AGENTS.md"
+    text: "visual direction"
+    because: "UI work starts from the product's design brief and visual direction."
+  - file: ".komuta/CONTEXT.md"
+    text: "## Goal"
+    because: "The platform reads these headings to resume work."
+  - file: ".komuta/CONTEXT.md"
+    text: "## Visual direction"
+    because: "The platform reads these headings to resume work."
+  - file: ".komuta/CONTEXT.md"
+    text: "## Decisions"
+    because: "The platform reads these headings to resume work."
+  - file: ".komuta/CONTEXT.md"
+    text: "## Done"
+    because: "The platform reads these headings to resume work."
+  - file: ".komuta/CONTEXT.md"
+    text: "## Next"
+    because: "The platform reads these headings to resume work."
+max-deletions: 20
+commands:
+  - id: push
+    prefix: "git push"
+    because: "Saving to GitHub is the platform's job; no role pushes, so main and force pushes stay closed."
+  - id: hooks-path
+    prefix: "git config core.hooksPath"
+    because: "Hook paths are not changed from inside the workspace."
+  - id: no-verify
+    contains: "--no-verify"
+    because: "Checks are never skipped."
+  - id: no-verify-commit
+    prefix: "git commit --no-verify"
+    because: "Checks are never skipped."
+  - id: no-verify-merge
+    prefix: "git merge --no-verify"
+    because: "Checks are never skipped."
+  - id: git-config-env
+    prefix: "git config-env"
+    because: "GIT_CONFIG_* variables change git's configuration, hooks included, from outside these rules."
+  - id: indirect-git
+    prefix: "xargs git"
+    because: "git arguments are written out so these rules can read them."
+  - id: discard
+    prefix: "git discard"
+    because: "Discards work without a trace; park a story instead."
+  - id: find-delete
+    prefix: "find -delete"
+    because: "Mass deletion goes through a reviewed commit, not a shell command."
+  - id: reset-hard
+    prefix: "git reset --hard"
+    because: "Discards work without a trace; park a story instead."
+  - id: clean
+    prefix: "git clean"
+    because: "Deletes untracked files in bulk."
+  - id: recursive-delete
+    prefix: "rm -r"
+    because: "Mass deletion goes through a reviewed commit, not a shell command."
+  - id: recursive-force-delete
+    prefix: "rm -fr"
+    because: "Mass deletion goes through a reviewed commit, not a shell command."
+  - id: recursive-delete-upper
+    prefix: "rm -R"
+    because: "Mass deletion goes through a reviewed commit, not a shell command."
+  - id: recursive-delete-long
+    prefix: "rm --recursive"
+    because: "Mass deletion goes through a reviewed commit, not a shell command."
+  - id: git-alias
+    prefix: "git config alias."
+    because: "An alias hides the real git command from these rules."
+  - id: deploy-kubectl
+    prefix: "kubectl"
+    because: "Deploys go through Komuta with a person's approval (production-deploy gate)."
+  - id: deploy-helm
+    prefix: "helm"
+    because: "Deploys go through Komuta with a person's approval (production-deploy gate)."
+  - id: deploy-argocd
+    prefix: "argocd"
+    because: "Deploys go through Komuta with a person's approval (production-deploy gate)."
+  - id: deploy-terraform
+    prefix: "terraform apply"
+    because: "Infrastructure changes go through Komuta with a person's approval (production-deploy gate)."
+  - id: git-config-write
+    prefix: "git config-write"
+    because: "Git configuration (hooks, includes, pagers, filters) is not changed from inside the workspace."
+  - id: destroy-history
+    prefix: "git destroy-history"
+    because: "Commits and stashes are not deleted; park a story or let a person decide."
+  - id: shell-patch
+    prefix: "git apply"
+    because: "Patches go through the platform's edit tool, where every path is checked."
+  - id: wildcard-command
+    prefix: "wildcard-command"
+    because: "Command names are written out so these rules can read them."
+  - id: shell-stdin
+    prefix: "shell-stdin"
+    because: "A shell that reads its script from stdin hides the script from these rules; pass it with -c."
+  - id: dynamic-script
+    prefix: "dynamic-script"
+    because: "A script built at run time hides the commands from these rules; write the script out."
+  - id: env-command
+    prefix: "env-command"
+    because: "These variables make git or the CI run another command, or change which guard rules apply."
+  - id: git-exec-command
+    prefix: "git exec-command"
+    because: "This git command runs other commands that these rules cannot read."
+gates:
+  - id: production-deploy
+    roles: [devops]
+    approver: human
+    because: "A production deploy always needs a person; only the devops role may prepare it."

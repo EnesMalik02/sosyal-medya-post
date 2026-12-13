@@ -1,0 +1,23 @@
+version: 1
+verified: "2026-11-25"
+platforms:
+  claude-code:
+    high: { model: opus }
+    standard: { model: sonnet }
+    fast: { model: haiku }
+  codex:
+    high: { model: inherit, effort: high }
+    standard: { model: inherit, effort: medium }
+    fast: { model: inherit, effort: low }
+  gemini-cli:
+    high: { model: inherit }
+    standard: { model: inherit }
+    fast: { model: inherit }
+  cursor:
+    high: { model: inherit }
+    standard: { model: inherit }
+    fast: { model: inherit }
+  opencode:
+    high: { model: inherit }
+    standard: { model: inherit }
+    fast: { model: inherit }

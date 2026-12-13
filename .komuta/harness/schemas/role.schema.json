@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komuta.io/harness/schemas/role.schema.json",
+  "title": "Komuta harness role",
+  "description": "Frontmatter of a neutral role file in catalog/roles/ or team/agents/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "description",
+    "kind",
+    "capabilities",
+    "reasoning",
+    "instances",
+    "permissions",
+    "skills",
+    "story-section",
+    "handoff",
+    "proficiency"
+  ],
+  "properties": {
+    "id": { "$ref": "#/definitions/slug" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "minLength": 20, "maxLength": 600 },
+    "kind": { "enum": ["specialist", "orchestrator"] },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/slug" }
+    },
+    "reasoning": { "enum": ["high", "standard", "fast"] },
+    "instances": { "enum": ["single", "per-bounded-context"] },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read", "write", "exec", "network"],
+      "properties": {
+        "read": { "$ref": "#/definitions/globs" },
+        "write": { "$ref": "#/definitions/globs" },
+        "exec": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "test",
+              "lint",
+              "typecheck",
+              "build",
+              "format",
+              "duplicates",
+              "check",
+              "migrate",
+              "agents",
+              "vcs",
+              "merge"
+            ]
+          }
+        },
+        "network": { "type": "boolean" }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/slug" }
+    },
+    "story-section": {
+      "enum": ["spec", "dev-notes", "review", "security", "qa-results", "none"]
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["consumes", "produces"],
+      "properties": {
+        "consumes": { "$ref": "#/definitions/handoffs" },
+        "produces": { "$ref": "#/definitions/handoffs" }
+      }
+    },
+    "proficiency": {
+      "type": "object",
+      "description": "Machine-readable competency profile; the body's \"## Yetkinlik profili\" section says the same in prose.",
+      "additionalProperties": false,
+      "required": ["level", "languages", "stack", "domains", "delegates"],
+      "properties": {
+        "level": { "enum": ["junior", "mid", "senior", "principal"] },
+        "languages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tr", "en"],
+          "properties": {
+            "tr": { "$ref": "#/definitions/cefr" },
+            "en": { "$ref": "#/definitions/cefr" }
+          }
+        },
+        "stack": {
+          "type": "object",
+          "description": "Only technologies the node-react-v1 template ships.",
+          "additionalProperties": false,
+          "properties": {
+            "typescript": { "$ref": "#/definitions/skill" },
+            "node": { "$ref": "#/definitions/skill" },
+            "express": { "$ref": "#/definitions/skill" },
+            "postgresql": { "$ref": "#/definitions/skill" },
+            "zod": { "$ref": "#/definitions/skill" },
+            "react": { "$ref": "#/definitions/skill" },
+            "vite": { "$ref": "#/definitions/skill" },
+            "tailwind": { "$ref": "#/definitions/skill" },
+            "tanstack-query": { "$ref": "#/definitions/skill" },
+            "radix-ui": { "$ref": "#/definitions/skill" },
+            "node-test": { "$ref": "#/definitions/skill" },
+            "vitest": { "$ref": "#/definitions/skill" },
+            "testing-library": { "$ref": "#/definitions/skill" },
+            "docker": { "$ref": "#/definitions/skill" },
+            "python": { "$ref": "#/definitions/skill" }
+          }
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/skill" }
+        },
+        "delegates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/slug" }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Attribution for adapted content, as in skills (metadata.source).",
+      "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 1024 }
+    },
+    "instance": {
+      "type": "object",
+      "description": "Present only on team/agents/ instances.",
+      "additionalProperties": false,
+      "required": ["of", "name"],
+      "properties": {
+        "of": { "$ref": "#/definitions/slug" },
+        "name": { "$ref": "#/definitions/slug" },
+        "context": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    }
+  },
+  "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "skill": { "enum": ["basic", "intermediate", "advanced"] },
+    "cefr": { "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+    "globs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^(?!/)(?!.*//)(?!.*/$)(?!(?:.*/)?\\.\\.(?:/|$))(?!(?:.*/)?\\.git(?:/|$))[^\\s!{}\\[\\]]+$"
+      }
+    },
+    "handoffs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(story:(draft|ready|in-progress|in-review|changes-requested|qa|done)|doc:[a-z0-9-]+|request)$"
+      }
+    }
+  }
+}

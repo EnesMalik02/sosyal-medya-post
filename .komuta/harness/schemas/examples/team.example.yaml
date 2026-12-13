@@ -1,0 +1,49 @@
+version: 1
+harness: 0.1.0
+phase: delivery
+tier: S
+ceremony: quick
+assessment:
+  path: .komuta/team/assessment.md
+  request-sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+  total: 5
+  confidence: 0.8
+enforcement: strict
+roles:
+  - id: orchestrator
+    instances: [{ name: orchestrator }]
+    reasoning: high
+    because:
+      {
+        dimensions: [tier],
+        text: "Every team has one orchestrator; it is not counted in the size.",
+      }
+  - id: fullstack-dev
+    instances: [{ name: fullstack-dev }]
+    reasoning: standard
+    because:
+      { dimensions: [tier], text: "S tier: one developer covers the page and the form endpoint." }
+  - id: reviewer
+    instances: [{ name: reviewer }]
+    reasoning: standard
+    because: { dimensions: [tier], text: "Every change gets an independent review." }
+excluded:
+  - id: qa
+    because:
+      { dimensions: [tier], text: "S tier: the developer's tests and the review cover the risk." }
+gates:
+  - id: production-deploy
+    approver: human
+    because: "Production deploys always need a person."
+budget:
+  tokens: 400000
+  warn-at: 0.7
+  pause-at: 0.9
+history:
+  - version: 1
+    date: "2026-11-25"
+    trigger: initial
+    summary: "Initial team for an S tier request."
+    added: [orchestrator, fullstack-dev, reviewer]
+    removed: []
+    changed: []

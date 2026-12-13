@@ -1,0 +1,310 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.p12",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.p12",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*id_rsa*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*id_rsa*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*id_ed25519*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*id_ed25519*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*id_ecdsa*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*id_ecdsa*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": ".komuta/harness/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".komuta/sandbox.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".agents/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".claude/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".codex/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".cursor/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".gemini/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".opencode/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "CLAUDE.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "GEMINI.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "opencode.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".komuta/team/generated.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".git/*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config core.hooksPath*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*--no-verify*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git commit --no-verify*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git merge --no-verify*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config-env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "xargs git*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git discard*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find -delete*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -r*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -fr*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -R*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm --recursive*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config alias.*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "kubectl*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "helm*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "argocd*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "terraform apply*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config-write*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git destroy-history*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git apply*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "wildcard-command*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "shell-stdin*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "dynamic-script*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "env-command*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git exec-command*",
+      "effect": "deny"
+    }
+  ]
+}

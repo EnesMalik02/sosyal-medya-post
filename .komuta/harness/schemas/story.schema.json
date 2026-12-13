@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komuta.io/harness/schemas/story.schema.json",
+  "title": "Komuta harness story",
+  "description": "Frontmatter of .komuta/work/stories/STORY-NNN.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "status",
+    "role",
+    "owner",
+    "depends-on",
+    "files",
+    "review-rounds",
+    "review-verdict",
+    "security-verdict"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^STORY-[0-9]{3,}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "status": {
+      "enum": [
+        "draft",
+        "ready",
+        "in-progress",
+        "in-review",
+        "changes-requested",
+        "qa",
+        "done",
+        "blocked",
+        "cancelled"
+      ]
+    },
+    "role": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "owner": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "context": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "depends-on": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^STORY-[0-9]{3,}$" }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^(?!/)(?!.*//)(?!.*/$)(?!(?:.*/)?\\.\\.(?:/|$))(?!(?:.*/)?\\.git(?:/|$))[^\\s!{}\\[\\]]+$"
+      }
+    },
+    "review-rounds": { "type": "integer", "minimum": 0 },
+    "review-verdict": { "enum": ["pending", "approved", "changes-requested"] },
+    "security-verdict": { "enum": ["not-required", "pending", "approved", "changes-requested"] },
+    "security-required": { "type": "boolean" },
+    "estimate": { "enum": ["xs", "s", "m", "l"] },
+    "blocked-from": {
+      "enum": ["draft", "ready", "in-progress", "in-review", "changes-requested", "qa"]
+    },
+    "blocked-reason": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

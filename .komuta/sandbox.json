@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "setup": "rm -f /tmp/komuta-setup-succeeded && npm ci --cache .komuta/npm-cache --no-audit --no-fund && touch /tmp/komuta-setup-succeeded",
+  "develop": "python3 scripts/dev.py",
+  "readinessPath": "/api/health"
+}

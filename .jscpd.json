@@ -1,0 +1,18 @@
+{
+  "threshold": 0,
+  "minLines": 5,
+  "minTokens": 50,
+  "path": [
+    "packages/contracts/src",
+    "backend/src",
+    "backend/tests",
+    "frontend/src",
+    ".komuta/harness/lib",
+    ".komuta/harness/adapters",
+    ".komuta/harness/tests"
+  ],
+  "ignore": ["**/components/ui/**"],
+  "format": ["typescript", "tsx", "css", "javascript"],
+  "reporters": ["console"],
+  "exitCode": 1
+}

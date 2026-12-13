@@ -1,0 +1,265 @@
+{
+  "harness": "0.1.11",
+  "files": {
+    ".agents/skills/code-review/SKILL.md": {
+      "source": ".komuta/harness/skills/code-review/SKILL.md",
+      "sha256": "dc6cfd7b52ed906a2f45aa2c14a0fe57dd9fcd102f8a71167e07273a5b00dda8"
+    },
+    ".agents/skills/definition-of-done/SKILL.md": {
+      "source": ".komuta/harness/skills/definition-of-done/SKILL.md",
+      "sha256": "6c4c5152fbbf87a501ecd81069269c1f5fcd1bc0f1872b17d4713bba62fe762f"
+    },
+    ".agents/skills/pr-loop/SKILL.md": {
+      "source": ".komuta/harness/skills/pr-loop/SKILL.md",
+      "sha256": "0cffdb3c1cdc74a53d66069f0018f1ea698938091369727a163d79c95b2a5300"
+    },
+    ".agents/skills/repo-conventions/SKILL.md": {
+      "source": ".komuta/harness/skills/repo-conventions/SKILL.md",
+      "sha256": "c8384db3d57b687b376d0a088520bf85095d568d78f35cada6aa4f65a720ca35"
+    },
+    ".agents/skills/scope-assessment/SKILL.md": {
+      "source": ".komuta/harness/skills/scope-assessment/SKILL.md",
+      "sha256": "95d4f16cd6cafafec141dcd34e8dd6d333d75d252148a6cc0ef8c25afab4d2e3"
+    },
+    ".agents/skills/security-review/SKILL.md": {
+      "source": ".komuta/harness/skills/security-review/SKILL.md",
+      "sha256": "e407fc5277104183363a90855b788c847064bc80528842c4cbad072322957858"
+    },
+    ".agents/skills/story-handoff/SKILL.md": {
+      "source": ".komuta/harness/skills/story-handoff/SKILL.md",
+      "sha256": "636eda3847e937dd5ed7fc1e40d6b6d01d5df12517d44324d4bf0f402f49d346"
+    },
+    ".agents/skills/systematic-debugging/LICENSE.txt": {
+      "source": ".komuta/harness/skills/systematic-debugging/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".agents/skills/systematic-debugging/SKILL.md": {
+      "source": ".komuta/harness/skills/systematic-debugging/SKILL.md",
+      "sha256": "d34c1356fe3dfb9b0e5f7d2255db04c0ad3b02f7dc375db17ddd6a52719b6815"
+    },
+    ".agents/skills/tdd/LICENSE.txt": {
+      "source": ".komuta/harness/skills/tdd/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".agents/skills/tdd/SKILL.md": {
+      "source": ".komuta/harness/skills/tdd/SKILL.md",
+      "sha256": "e19601c73a05f32d4fe649f2efad2c60c5ca0ab64a2524f6bb820922cfcfd59b"
+    },
+    ".agents/skills/team-composition/SKILL.md": {
+      "source": ".komuta/harness/skills/team-composition/SKILL.md",
+      "sha256": "8f971b665ead5a8f597138e06a49de4cd0d301f2eb7139464c2033e637512432"
+    },
+    ".agents/skills/team-orchestration/SKILL.md": {
+      "source": ".komuta/harness/skills/team-orchestration/SKILL.md",
+      "sha256": "d74cf22744748599e8396c838e76213ae9b040d882670f609050ee9808c8cd66"
+    },
+    ".agents/skills/verification-before-completion/LICENSE.txt": {
+      "source": ".komuta/harness/skills/verification-before-completion/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".agents/skills/verification-before-completion/SKILL.md": {
+      "source": ".komuta/harness/skills/verification-before-completion/SKILL.md",
+      "sha256": "c51bc5ca62860bdbf7fdd5731d7c8c434ac051c858208e460fcfb4dd1595f5b2"
+    },
+    ".agents/skills/visual-design/SKILL.md": {
+      "source": ".komuta/harness/skills/visual-design/SKILL.md",
+      "sha256": "9e43fc80176f58e80d1e8dea5ae712084e700494b5bbdd49eee4f3a05f6a31ee"
+    },
+    ".agents/skills/visual-design/references/foundation.md": {
+      "source": ".komuta/harness/skills/visual-design/references/foundation.md",
+      "sha256": "3a8faf36d7581949708a1c2f02d4a4d022bdac84d16548e2e7c65daf2bbc32cc"
+    },
+    ".agents/skills/visual-design/references/palette.md": {
+      "source": ".komuta/harness/skills/visual-design/references/palette.md",
+      "sha256": "1224cb990a003c72ba18a43f8dcf73a8b0604f7aacc686575287ed5ec4ffcfed"
+    },
+    ".agents/skills/visual-design/references/review.md": {
+      "source": ".komuta/harness/skills/visual-design/references/review.md",
+      "sha256": "2cbd7ce8513d5d1777937b977e133787a5c885a464154fc38833c0364ec9292b"
+    },
+    ".claude/commands/team-continue.md": {
+      "source": ".komuta/harness/workflows/commands/team-continue.md",
+      "sha256": "62a48c816dc65c4b1016168339e77c9737476f2cf9fbcc5f9994259d70e623dc"
+    },
+    ".claude/commands/team-rescale.md": {
+      "source": ".komuta/harness/workflows/commands/team-rescale.md",
+      "sha256": "5f8121434c6aac1f7c9fec2e9a0372a1a0a1447027c9a07bebd17fdebf0e2e9d"
+    },
+    ".claude/commands/team-start.md": {
+      "source": ".komuta/harness/workflows/commands/team-start.md",
+      "sha256": "41c2a2715fac3b95c2002263b72db01816ef2dcc49ace420c2cd67fa3e3c5def"
+    },
+    ".claude/commands/team-status.md": {
+      "source": ".komuta/harness/workflows/commands/team-status.md",
+      "sha256": "2aad1c78325941ca61d445f9bba11be0e8dbee89e4750083dfde1efea31026a4"
+    },
+    ".claude/settings.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "391dadb231b1a6c7fc39e20fe16a7c15f5b73e3416180f7b4c6c2fcfb53190f9"
+    },
+    ".claude/skills/code-review/SKILL.md": {
+      "source": ".komuta/harness/skills/code-review/SKILL.md",
+      "sha256": "dc6cfd7b52ed906a2f45aa2c14a0fe57dd9fcd102f8a71167e07273a5b00dda8"
+    },
+    ".claude/skills/definition-of-done/SKILL.md": {
+      "source": ".komuta/harness/skills/definition-of-done/SKILL.md",
+      "sha256": "6c4c5152fbbf87a501ecd81069269c1f5fcd1bc0f1872b17d4713bba62fe762f"
+    },
+    ".claude/skills/pr-loop/SKILL.md": {
+      "source": ".komuta/harness/skills/pr-loop/SKILL.md",
+      "sha256": "0cffdb3c1cdc74a53d66069f0018f1ea698938091369727a163d79c95b2a5300"
+    },
+    ".claude/skills/repo-conventions/SKILL.md": {
+      "source": ".komuta/harness/skills/repo-conventions/SKILL.md",
+      "sha256": "c8384db3d57b687b376d0a088520bf85095d568d78f35cada6aa4f65a720ca35"
+    },
+    ".claude/skills/scope-assessment/SKILL.md": {
+      "source": ".komuta/harness/skills/scope-assessment/SKILL.md",
+      "sha256": "95d4f16cd6cafafec141dcd34e8dd6d333d75d252148a6cc0ef8c25afab4d2e3"
+    },
+    ".claude/skills/security-review/SKILL.md": {
+      "source": ".komuta/harness/skills/security-review/SKILL.md",
+      "sha256": "e407fc5277104183363a90855b788c847064bc80528842c4cbad072322957858"
+    },
+    ".claude/skills/story-handoff/SKILL.md": {
+      "source": ".komuta/harness/skills/story-handoff/SKILL.md",
+      "sha256": "636eda3847e937dd5ed7fc1e40d6b6d01d5df12517d44324d4bf0f402f49d346"
+    },
+    ".claude/skills/systematic-debugging/LICENSE.txt": {
+      "source": ".komuta/harness/skills/systematic-debugging/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".claude/skills/systematic-debugging/SKILL.md": {
+      "source": ".komuta/harness/skills/systematic-debugging/SKILL.md",
+      "sha256": "d34c1356fe3dfb9b0e5f7d2255db04c0ad3b02f7dc375db17ddd6a52719b6815"
+    },
+    ".claude/skills/tdd/LICENSE.txt": {
+      "source": ".komuta/harness/skills/tdd/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".claude/skills/tdd/SKILL.md": {
+      "source": ".komuta/harness/skills/tdd/SKILL.md",
+      "sha256": "e19601c73a05f32d4fe649f2efad2c60c5ca0ab64a2524f6bb820922cfcfd59b"
+    },
+    ".claude/skills/team-composition/SKILL.md": {
+      "source": ".komuta/harness/skills/team-composition/SKILL.md",
+      "sha256": "8f971b665ead5a8f597138e06a49de4cd0d301f2eb7139464c2033e637512432"
+    },
+    ".claude/skills/team-orchestration/SKILL.md": {
+      "source": ".komuta/harness/skills/team-orchestration/SKILL.md",
+      "sha256": "d74cf22744748599e8396c838e76213ae9b040d882670f609050ee9808c8cd66"
+    },
+    ".claude/skills/verification-before-completion/LICENSE.txt": {
+      "source": ".komuta/harness/skills/verification-before-completion/LICENSE.txt",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".claude/skills/verification-before-completion/SKILL.md": {
+      "source": ".komuta/harness/skills/verification-before-completion/SKILL.md",
+      "sha256": "c51bc5ca62860bdbf7fdd5731d7c8c434ac051c858208e460fcfb4dd1595f5b2"
+    },
+    ".claude/skills/visual-design/SKILL.md": {
+      "source": ".komuta/harness/skills/visual-design/SKILL.md",
+      "sha256": "9e43fc80176f58e80d1e8dea5ae712084e700494b5bbdd49eee4f3a05f6a31ee"
+    },
+    ".claude/skills/visual-design/references/foundation.md": {
+      "source": ".komuta/harness/skills/visual-design/references/foundation.md",
+      "sha256": "3a8faf36d7581949708a1c2f02d4a4d022bdac84d16548e2e7c65daf2bbc32cc"
+    },
+    ".claude/skills/visual-design/references/palette.md": {
+      "source": ".komuta/harness/skills/visual-design/references/palette.md",
+      "sha256": "1224cb990a003c72ba18a43f8dcf73a8b0604f7aacc686575287ed5ec4ffcfed"
+    },
+    ".claude/skills/visual-design/references/review.md": {
+      "source": ".komuta/harness/skills/visual-design/references/review.md",
+      "sha256": "2cbd7ce8513d5d1777937b977e133787a5c885a464154fc38833c0364ec9292b"
+    },
+    ".codex/hooks.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "6f5020c69d1b0e51dac41842eb6080d096d1505788498d7c47ddfbffbbce7400"
+    },
+    ".cursor/cli.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "5e0618ecae17c6152945f5550d3827ed461f898e86e677c28cf85a6d5b5d7bc0"
+    },
+    ".cursor/commands/team-continue.md": {
+      "source": ".komuta/harness/workflows/commands/team-continue.md",
+      "sha256": "1dab37bfe5aad218c777bfc2e2bfbd81623375ef0ca78888c883dfd20d6f4ddd"
+    },
+    ".cursor/commands/team-rescale.md": {
+      "source": ".komuta/harness/workflows/commands/team-rescale.md",
+      "sha256": "78cf96a277af0de0455939015b2775de7bc60b32ef370ae6f897718b6ca918c3"
+    },
+    ".cursor/commands/team-start.md": {
+      "source": ".komuta/harness/workflows/commands/team-start.md",
+      "sha256": "3d4154ceaed9b8d89ff58ecc47c81c838c8d8058ac27a06ec3bd9ef2415d5fcc"
+    },
+    ".cursor/commands/team-status.md": {
+      "source": ".komuta/harness/workflows/commands/team-status.md",
+      "sha256": "d9a38a2539edbde2f974c5f71f6e908d6d4d215dabbaddfa12ee12b255642bed"
+    },
+    ".cursor/hooks.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "2ec2140607c1fd80add23f58176644db13b6a93413d43033e3842ef67ed61ab1"
+    },
+    ".gemini/commands/team-continue.toml": {
+      "source": ".komuta/harness/workflows/commands/team-continue.md",
+      "sha256": "2ca1eee2bf15ac117831d33d34847620af4e5f542d2b497fa1042847abcf8079"
+    },
+    ".gemini/commands/team-rescale.toml": {
+      "source": ".komuta/harness/workflows/commands/team-rescale.md",
+      "sha256": "a31b81ce80e4dc4e93de46195ea0c1fb38c2677e3d129eb4ce4824a72333b2c5"
+    },
+    ".gemini/commands/team-start.toml": {
+      "source": ".komuta/harness/workflows/commands/team-start.md",
+      "sha256": "91d2ba5b00b570166ddc830db716b26b068a61815ee5966c90a1e0073259504b"
+    },
+    ".gemini/commands/team-status.toml": {
+      "source": ".komuta/harness/workflows/commands/team-status.md",
+      "sha256": "3191f7cb403eac53599af27886f1f835f3a8b9ba7fc6efb7c74d0aa5d240065d"
+    },
+    ".gemini/settings.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "b7afee2f1ede33d06f03d168b90cfd314c69b21c3fbdaab28c4747fe8aa4f7e1"
+    },
+    ".opencode/commands/team-continue.md": {
+      "source": ".komuta/harness/workflows/commands/team-continue.md",
+      "sha256": "342d2500deaa48ea3c79214061eac870f259217e6242b7ba047be19d3ac2e292"
+    },
+    ".opencode/commands/team-rescale.md": {
+      "source": ".komuta/harness/workflows/commands/team-rescale.md",
+      "sha256": "0cd6649248dfff1dc0c69962613fb5161d2b6f3eefc4e14d483230be1c1a0734"
+    },
+    ".opencode/commands/team-start.md": {
+      "source": ".komuta/harness/workflows/commands/team-start.md",
+      "sha256": "41c2a2715fac3b95c2002263b72db01816ef2dcc49ace420c2cd67fa3e3c5def"
+    },
+    ".opencode/commands/team-status.md": {
+      "source": ".komuta/harness/workflows/commands/team-status.md",
+      "sha256": "64072436d06552b725ed3620e792337058dbac40adf1ef2995fd9fc83143ccd1"
+    },
+    ".opencode/plugins/komuta-guard.js": {
+      "source": ".komuta/harness/adapters/opencode/adapter.mjs",
+      "sha256": "02e473bed07b1cda733e5136a4aa71520ee5db4716fb525c9f6ac372288126b8"
+    },
+    "AGENTS.md#agent-team": {
+      "source": ".komuta/harness/workflows/agents-section.md",
+      "sha256": "4ba323296fd0fa0baa60f1cb1563b305a5ed5abafac5150f8f67048fc38fe98b"
+    },
+    "CLAUDE.md": {
+      "source": ".komuta/harness/adapters/claude-code/adapter.mjs",
+      "sha256": "8fd8375dfde4b7dc19c533201b5427ac3af9702392e64b1373e9191ec586287a"
+    },
+    "GEMINI.md": {
+      "source": ".komuta/harness/adapters/gemini-cli/adapter.mjs",
+      "sha256": "687524129456beb0d1223a983df041b338785b282e45cf9094a93efce4dab8bc"
+    },
+    "opencode.json": {
+      "source": ".komuta/harness/policies/base.yaml",
+      "sha256": "09398ca5897a3588ff8530d015abcf9821b06a7527f944bff955e7113bab6fe8"
+    }
+  },
+  "skill-roots": [
+    ".agents/skills",
+    ".claude/skills"
+  ]
+}

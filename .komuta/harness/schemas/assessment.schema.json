@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komuta.io/harness/schemas/assessment.schema.json",
+  "title": "Komuta harness scope assessment",
+  "description": "Frontmatter of .komuta/team/assessment.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "request-sha256",
+    "source",
+    "scores",
+    "total",
+    "tier",
+    "capabilities",
+    "bounded-contexts",
+    "risks",
+    "open-questions",
+    "confidence",
+    "injection",
+    "decision"
+  ],
+  "properties": {
+    "request": { "const": ".komuta/work/request.md" },
+    "request-sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "source": { "enum": ["heuristic", "reviewed"] },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "functional",
+        "domain",
+        "integrations",
+        "data",
+        "ui",
+        "infrastructure",
+        "security",
+        "uncertainty"
+      ],
+      "properties": {
+        "functional": { "$ref": "#/definitions/score" },
+        "domain": { "$ref": "#/definitions/score" },
+        "integrations": { "$ref": "#/definitions/score" },
+        "data": { "$ref": "#/definitions/score" },
+        "ui": { "$ref": "#/definitions/score" },
+        "infrastructure": { "$ref": "#/definitions/score" },
+        "security": { "$ref": "#/definitions/score" },
+        "uncertainty": { "$ref": "#/definitions/score" }
+      }
+    },
+    "total": { "type": "integer", "minimum": 0, "maximum": 24 },
+    "tier": { "enum": ["S", "M", "L", "XL"] },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "bounded-contexts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "summary"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 300 }
+        }
+      }
+    },
+    "risks": { "$ref": "#/definitions/texts" },
+    "open-questions": { "$ref": "#/definitions/texts" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "injection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detected", "excerpts"],
+      "properties": {
+        "detected": { "type": "boolean" },
+        "excerpts": {
+          "type": "array",
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "decision": { "enum": ["compose", "discovery"] }
+  },
+  "definitions": {
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "rationale"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "rationale": { "type": "string", "minLength": 3, "maxLength": 400 }
+      }
+    },
+    "texts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+    }
+  }
+}

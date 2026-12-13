@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komuta.io/harness/schemas/team.schema.json",
+  "title": "Komuta harness team manifest",
+  "description": ".komuta/team/team.yaml, written by the composer and versioned with its history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "harness",
+    "phase",
+    "tier",
+    "ceremony",
+    "assessment",
+    "enforcement",
+    "roles",
+    "excluded",
+    "gates",
+    "budget",
+    "history"
+  ],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "harness": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "phase": { "enum": ["discovery", "delivery"] },
+    "tier": { "enum": ["S", "M", "L", "XL", "none"] },
+    "ceremony": { "enum": ["discovery", "quick", "standard", "full"] },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "request-sha256", "total", "confidence"],
+      "properties": {
+        "path": { "const": ".komuta/team/assessment.md" },
+        "request-sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "total": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "enforcement": { "enum": ["strict", "warn"] },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "instances", "reasoning", "because"],
+        "properties": {
+          "id": { "$ref": "#/definitions/slug" },
+          "instances": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name"],
+              "properties": {
+                "name": { "$ref": "#/definitions/slug" },
+                "context": { "type": "string", "minLength": 1, "maxLength": 80 }
+              }
+            }
+          },
+          "reasoning": { "enum": ["high", "standard", "fast"] },
+          "because": { "$ref": "#/definitions/reason" }
+        }
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "because"],
+        "properties": {
+          "id": { "$ref": "#/definitions/slug" },
+          "because": { "$ref": "#/definitions/reason" }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "approver", "because"],
+        "properties": {
+          "id": { "$ref": "#/definitions/slug" },
+          "approver": { "enum": ["human", "reviewer", "security-reviewer", "architect"] },
+          "because": { "type": "string", "minLength": 3, "maxLength": 300 }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "warn-at", "pause-at"],
+      "properties": {
+        "tokens": { "type": "integer", "minimum": 1 },
+        "warn-at": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "pause-at": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "date", "trigger", "summary", "added", "removed", "changed"],
+        "properties": {
+          "version": { "type": "integer", "minimum": 1 },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+          },
+          "trigger": {
+            "enum": [
+              "initial",
+              "scope-change",
+              "budget",
+              "review-churn",
+              "missing-capability",
+              "idle-role",
+              "discovery-answered",
+              "manual"
+            ]
+          },
+          "summary": { "type": "string", "minLength": 3, "maxLength": 400 },
+          "added": { "$ref": "#/definitions/names" },
+          "removed": { "$ref": "#/definitions/names" },
+          "changed": { "$ref": "#/definitions/names" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "names": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimensions", "text"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "functional",
+              "domain",
+              "integrations",
+              "data",
+              "ui",
+              "infrastructure",
+              "security",
+              "uncertainty",
+              "tier",
+              "capability"
+            ]
+          }
+        },
+        "text": { "type": "string", "minLength": 3, "maxLength": 400 }
+      }
+    }
+  }
+}

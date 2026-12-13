@@ -1,0 +1,54 @@
+{
+  "context": {
+    "fileName": [
+      "AGENTS.md",
+      "GEMINI.md"
+    ]
+  },
+  "tools": {
+    "exclude": [
+      "run_shell_command(git push)",
+      "run_shell_command(git config core.hooksPath)",
+      "run_shell_command(git commit --no-verify)",
+      "run_shell_command(git merge --no-verify)",
+      "run_shell_command(git config-env)",
+      "run_shell_command(xargs git)",
+      "run_shell_command(git discard)",
+      "run_shell_command(find -delete)",
+      "run_shell_command(git reset --hard)",
+      "run_shell_command(git clean)",
+      "run_shell_command(rm -r)",
+      "run_shell_command(rm -fr)",
+      "run_shell_command(rm -R)",
+      "run_shell_command(rm --recursive)",
+      "run_shell_command(git config alias.)",
+      "run_shell_command(kubectl)",
+      "run_shell_command(helm)",
+      "run_shell_command(argocd)",
+      "run_shell_command(terraform apply)",
+      "run_shell_command(git config-write)",
+      "run_shell_command(git destroy-history)",
+      "run_shell_command(git apply)",
+      "run_shell_command(wildcard-command)",
+      "run_shell_command(shell-stdin)",
+      "run_shell_command(dynamic-script)",
+      "run_shell_command(env-command)",
+      "run_shell_command(git exec-command)"
+    ]
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|write_file|replace|read_file|read_many_files|search_file_content|glob",
+        "hooks": [
+          {
+            "name": "komuta-guard",
+            "type": "command",
+            "command": "node \"$GEMINI_PROJECT_DIR/.komuta/harness/bin/komuta-agents\" hook || exit 2",
+            "timeout": 30000
+          }
+        ]
+      }
+    ]
+  }
+}
